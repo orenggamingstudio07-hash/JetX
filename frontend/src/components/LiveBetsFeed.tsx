@@ -144,7 +144,7 @@ export const LiveBetsFeed: React.FC<LiveBetsFeedProps> = ({
             {myBets.length === 0 ? (
               <div className="py-6 text-xs text-slate-400">
                 {currentPlayerId == null
-                  ? 'Sign in and place a bet to see your flight history.'
+                  ? 'Launch from your operator lobby to see your flight history.'
                   : 'Place a bet to see your personal flight log here.'}
               </div>
             ) : (

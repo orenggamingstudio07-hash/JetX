@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Clock } from 'lucide-react';
 import { io, type Socket } from 'socket.io-client';
 import { aviatorApi, mapRawHistoryEntry } from './api/aviatorApi';
-import { AuthModal } from './components/AuthModal';
 import { AviatorCanvas3D } from './components/AviatorCanvas3D';
 import { BetControlPanel } from './components/BetControlPanel';
 import { LiveBetsFeed } from './components/LiveBetsFeed';
@@ -97,8 +96,6 @@ export function App() {
   const [token, setToken] = useState<string | null>(null);
   const [operationsSession, setOperationsSession] =
     useState<OperationsSession | null>(null);
-  const [authModalOpen, setAuthModalOpen] = useState(false);
-
   const [soundEnabled, setSoundEnabled] = useState(true);
 
   const [roundId, setRoundId] = useState<number>(1);
@@ -344,7 +341,7 @@ export function App() {
     (slot: 0 | 1, amount: number, autoCashout: number | null) => {
       const sock = socketRef.current;
       if (!sock || !userRef.current) {
-        setAuthModalOpen(true);
+        showError('Launch the game from your operator lobby to play.');
         return;
       }
       if (opsRef.current?.expired) {
@@ -405,7 +402,7 @@ export function App() {
   const handlePlaceBet = useCallback(
     (slot: 0 | 1) => {
       if (!userRef.current) {
-        setAuthModalOpen(true);
+        showError('Launch the game from your operator lobby to play.');
         return;
       }
       if (opsRef.current?.expired) {
@@ -761,17 +758,6 @@ export function App() {
     };
   }, [token, emitPlaceBet, applyOpsSessionExpired, notifyCashoutWin, refreshPlayerData, showError]);
 
-  const handleLoginSuccess = (loggedUser: AuthUser, userToken: string) => {
-    setUser(loggedUser);
-    setToken(userToken);
-    localStorage.setItem('aviator_token', userToken);
-    localStorage.setItem('aviator_user', JSON.stringify(loggedUser));
-    void aviatorApi
-      .getMyBets(userToken)
-      .then(setMyBets)
-      .catch(() => {});
-  };
-
   const handleLogout = () => {
     localStorage.removeItem('aviator_token');
     localStorage.removeItem('aviator_user');
@@ -842,7 +828,6 @@ export function App() {
           showExit={Boolean(operationsSession?.showExitButton)}
           onExit={handleExit}
           onToggleSound={handleToggleSound}
-          onOpenAuth={() => setAuthModalOpen(true)}
           onLogout={handleLogout}
         />
 
@@ -1024,11 +1009,6 @@ export function App() {
         </div>
       </div>
 
-      <AuthModal
-        open={authModalOpen}
-        onClose={() => setAuthModalOpen(false)}
-        onLoginSuccess={handleLoginSuccess}
-      />
     </div>
   );
 }
