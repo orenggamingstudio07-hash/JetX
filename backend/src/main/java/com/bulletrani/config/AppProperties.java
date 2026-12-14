@@ -2,7 +2,7 @@ package com.bulletrani.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
-@ConfigurationProperties(prefix = "bulletrani")
+@ConfigurationProperties(prefix = "jetx")
 public class AppProperties {
   /** Required via JWT_SECRET — no weak default. */
   private String jwtSecret = "";
