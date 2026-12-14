@@ -1,0 +1,51 @@
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# Maven / Spring Boot
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+# Optional Node helpers
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# VS Code / OS
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local data dumps (if any)
+data/*.json
+!data/.gitkeep
