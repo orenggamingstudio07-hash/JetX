@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Check, Copy } from 'lucide-react';
 import { currencySymbol } from '../config';
 import type { MyBetEntry, PlayerBet, TopWinEntry } from '../types/game';
 
@@ -18,7 +19,17 @@ export const LiveBetsFeed: React.FC<LiveBetsFeedProps> = ({
   currency,
 }) => {
   const [tab, setTab] = useState<'ALL' | 'MY' | 'TOP'>('ALL');
+  const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const sym = currencySymbol(currency);
+
+  const handleCopy = (key: string, value: string) => {
+    if (!value) return;
+    navigator.clipboard?.writeText(value).catch(() => {});
+    setCopiedKey(key);
+    window.setTimeout(() => {
+      setCopiedKey((prev) => (prev === key ? null : prev));
+    }, 1500);
+  };
 
   const sortedActive = [...activeBets].sort((a, b) => {
     const aMe = currentPlayerId != null && a.playerId === currentPlayerId;
@@ -191,12 +202,44 @@ export const LiveBetsFeed: React.FC<LiveBetsFeedProps> = ({
                     </div>
 
                     <div className="font-mono-num flex items-center justify-between gap-2 text-[10px] text-slate-400">
-                      <span className="shrink-0">Round ID: {bet.roundId}</span>
-                      <span
-                        className="min-w-0 truncate text-right text-sky-300/85"
-                        title={bet.sessionId ?? 'No session ID'}
-                      >
-                        Session: {bet.sessionId ?? '—'}
+                      <span className="inline-flex shrink-0 items-center gap-1">
+                        <span>Round ID: {bet.roundId}</span>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(`round-${bet.id}`, String(bet.roundId))}
+                          title="Copy Round ID"
+                          aria-label="Copy Round ID"
+                          className="cursor-pointer rounded p-0.5 text-slate-400 transition hover:bg-slate-800 hover:text-sky-300"
+                        >
+                          {copiedKey === `round-${bet.id}` ? (
+                            <Check className="h-2.5 w-2.5 text-emerald-400" />
+                          ) : (
+                            <Copy className="h-2.5 w-2.5" />
+                          )}
+                        </button>
+                      </span>
+                      <span className="inline-flex min-w-0 items-center gap-1 text-sky-300/85">
+                        <span
+                          className="min-w-0 truncate text-right"
+                          title={bet.sessionId ?? 'No session ID'}
+                        >
+                          Session: {bet.sessionId ?? '—'}
+                        </span>
+                        {bet.sessionId && (
+                          <button
+                            type="button"
+                            onClick={() => handleCopy(`session-${bet.id}`, bet.sessionId!)}
+                            title="Copy Session ID"
+                            aria-label="Copy Session ID"
+                            className="shrink-0 cursor-pointer rounded p-0.5 text-sky-300/75 transition hover:bg-slate-800 hover:text-sky-200"
+                          >
+                            {copiedKey === `session-${bet.id}` ? (
+                              <Check className="h-2.5 w-2.5 text-emerald-400" />
+                            ) : (
+                              <Copy className="h-2.5 w-2.5" />
+                            )}
+                          </button>
+                        )}
                       </span>
                     </div>
                   </div>
