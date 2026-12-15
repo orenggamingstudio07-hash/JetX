@@ -54,6 +54,7 @@ export interface MyBetEntry {
   id: number;
   roundId: number;
   roundNumber: number;
+  sessionId?: string | null;
   amount: number;
   cashoutMultiplier: number | null;
   payout: number;

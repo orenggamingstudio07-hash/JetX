@@ -76,6 +76,11 @@ export const LiveBetsFeed: React.FC<LiveBetsFeedProps> = ({
                 </span>
               </span>
             )}
+            {tab === 'MY' && (
+              <span className="font-mono-num shrink-0 rounded-full border border-sky-400/25 bg-slate-950/70 px-2 py-0.5 text-[10px] font-bold text-slate-200">
+                {myBets.length} {myBets.length === 1 ? 'bet' : 'bets'}
+              </span>
+            )}
           </div>
 
           {/* Crisp High-Contrast Feed Rows */}
@@ -153,31 +158,47 @@ export const LiveBetsFeed: React.FC<LiveBetsFeedProps> = ({
                 return (
                   <div
                     key={bet.id}
-                    className={`flex items-center justify-between gap-2 rounded-lg border px-2 py-1 text-[12px] leading-tight ${
+                    className={`flex flex-col gap-0.5 rounded-lg border px-2 py-1 text-[12px] leading-tight ${
                       won
                         ? 'border-emerald-400/35 bg-emerald-950/45'
                         : 'border-slate-700/35 bg-slate-900/45'
                     }`}
                   >
-                    <div className="flex min-w-0 items-baseline gap-2">
-                      <span
-                        className={`font-mono-num shrink-0 font-extrabold ${
-                          won ? 'text-emerald-300' : 'text-rose-300'
-                        }`}
-                      >
-                        {won ? '+' : '-'}
-                        {sym} {fmtAmt(won ? bet.payout : bet.amount)}
-                      </span>
-                      <span className="truncate font-medium text-slate-100">
-                        Round #{bet.roundNumber}
-                      </span>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-baseline gap-2">
+                        <span
+                          className={`font-mono-num shrink-0 font-extrabold ${
+                            won ? 'text-emerald-300' : 'text-rose-300'
+                          }`}
+                        >
+                          {won ? '+' : '-'}
+                          {sym} {fmtAmt(won ? bet.payout : bet.amount)}
+                        </span>
+                        <span className="truncate font-medium text-slate-100">
+                          Round #{bet.roundNumber}
+                        </span>
+                      </div>
+
+                      {won && bet.cashoutMultiplier != null ? (
+                        <span className="font-mono-num shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-300">
+                          {bet.cashoutMultiplier.toFixed(2)}x
+                        </span>
+                      ) : (
+                        <span className="font-mono-num shrink-0 text-[10px] font-semibold uppercase text-slate-400">
+                          {bet.status || 'lost'}
+                        </span>
+                      )}
                     </div>
 
-                    {won && bet.cashoutMultiplier != null && (
-                      <span className="font-mono-num shrink-0 rounded-full border border-emerald-400/40 bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-extrabold text-emerald-300">
-                        {bet.cashoutMultiplier.toFixed(2)}x
+                    <div className="font-mono-num flex items-center justify-between gap-2 text-[10px] text-slate-400">
+                      <span className="shrink-0">Round ID: {bet.roundId}</span>
+                      <span
+                        className="min-w-0 truncate text-right text-sky-300/85"
+                        title={bet.sessionId ?? 'No session ID'}
+                      >
+                        Session: {bet.sessionId ?? '—'}
                       </span>
-                    )}
+                    </div>
                   </div>
                 );
               })

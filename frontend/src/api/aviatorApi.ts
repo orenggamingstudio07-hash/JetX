@@ -102,6 +102,10 @@ export const aviatorApi = {
       id: Number(b.id ?? 0),
       roundId: Number(b.round_id ?? 0),
       roundNumber: Number(b.round_number ?? b.round_id ?? 0),
+      sessionId:
+        b.session_id != null && String(b.session_id).trim() !== ''
+          ? String(b.session_id)
+          : null,
       amount: Number(b.bet_amount ?? 0),
       cashoutMultiplier:
         b.cashout_multiplier != null ? Number(b.cashout_multiplier) : null,

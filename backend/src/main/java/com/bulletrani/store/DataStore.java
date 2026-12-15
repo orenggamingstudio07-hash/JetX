@@ -62,7 +62,7 @@ public class DataStore {
     putSettingIfAbsent("max_payout", "1000000.0");
     putSettingIfAbsent("max_crash_multiplier", "20.0");
     putSettingIfAbsent("max_round_stake", "0");
-    putSettingIfAbsent("countdown_seconds", "5.0");
+    putSettingIfAbsent("countdown_seconds", "10.0");
     putSettingIfAbsent("currency_symbol", "₹");
 
     ensureCounter("users", 0);
@@ -529,11 +529,16 @@ public class DataStore {
   public synchronized List<Map<String, Object>> userBets(long userId) {
     List<Bet> list = mongo.find(
         Query.query(Criteria.where("user_id").is(userId))
-            .with(Sort.by(Sort.Direction.DESC, "_id"))
-            .limit(40),
+            .with(Sort.by(Sort.Direction.DESC, "_id")),
         Bet.class);
+    Set<Long> roundIds = list.stream().map(b -> b.roundId).collect(Collectors.toSet());
+    Map<Long, GameRound> roundsById = roundIds.isEmpty()
+        ? Map.of()
+        : mongo.find(Query.query(Criteria.where("_id").in(roundIds)), GameRound.class)
+            .stream()
+            .collect(Collectors.toMap(r -> r.id, r -> r, (a, b) -> a));
     return list.stream().map(b -> {
-      GameRound r = mongo.findById(b.roundId, GameRound.class);
+      GameRound r = roundsById.get(b.roundId);
       Map<String, Object> m = new LinkedHashMap<>();
       m.put("id", b.id);
       m.put("round_id", b.roundId);

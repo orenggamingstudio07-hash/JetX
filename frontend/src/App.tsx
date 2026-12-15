@@ -525,7 +525,7 @@ export function App() {
       s.on('game:snapshot', (data: Record<string, unknown>) => {
         const rId = Number(data.roundNumber ?? 1);
         const nextPhase = mapPhase(data.state);
-        const cdSec = Number(data.countdownSeconds ?? 5);
+        const cdSec = Number(data.countdownSeconds ?? 10);
         setRoundId(rId);
         setPhase(nextPhase);
         setMultiplier(Number(data.currentMultiplier ?? 1));
@@ -552,7 +552,7 @@ export function App() {
 
       s.on('round:preparing', (data: Record<string, unknown>) => {
         const rId = Number(data.roundNumber ?? 1);
-        const cdSec = Number(data.countdownSeconds ?? 5);
+        const cdSec = Number(data.countdownSeconds ?? 10);
         setRoundId(rId);
         setPhase('BETTING');
         setMultiplier(1.0);

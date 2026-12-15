@@ -41,7 +41,7 @@ public class CrashEngine {
   private double sessionRealVolume = 0.0;
   private double sessionRealPayout = 0.0;
   private double roundSettledRealWin = 0.0;
-  private double countdownSeconds = 5;
+  private double countdownSeconds = 10;
   private long roundStartTime;
   private String chainTip = "GENESIS";
 
@@ -176,7 +176,7 @@ public class CrashEngine {
     cr.houseEdge = houseEdge;
     currentRound = cr;
 
-    countdownSeconds = db.getSettingDouble("countdown_seconds", 5.0);
+    countdownSeconds = db.getSettingDouble("countdown_seconds", 10.0);
     seedBotBets();
 
     Map<String, Object> prep = new LinkedHashMap<>();
