@@ -117,16 +117,18 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
       {/* Chamfered & Stepped Glowing Bezel */}
       <div className={`hud-chamfer lg-hud-notch bg-gradient-to-br ${frameGradient} p-[1.5px] lg:h-full`}>
         <div className="hud-chamfer lg-hud-notch hud-core-dark relative flex flex-col justify-start p-1.5 backdrop-blur-md sm:p-2 lg:h-full lg:p-2.5">
-          {/* Single-Line Equal-Height Header Tabs */}
-          <div className="mb-1.5 flex min-h-[24px] items-center justify-between gap-1">
-            <div className="flex min-w-0 items-center gap-1">
+          {/* Header Row: Centered Segmented Bet / Auto Pill on Mobile (left-aligned on lg to clear stepped notch) */}
+          <div className="mb-2 grid min-h-[26px] grid-cols-[1fr_auto_1fr] items-center gap-1 lg:flex lg:justify-start">
+            <div className="lg:hidden" aria-hidden="true" />
+
+            <div className="hud-chamfer-sm inline-flex items-center gap-0.5 border border-slate-500/40 bg-[#060e1d]/85 p-0.5 shadow-[inset_0_1px_4px_rgba(0,0,0,0.75)]">
               <button
                 type="button"
                 onClick={() => setTab('MANUAL')}
-                className={`hud-chamfer-sm flex shrink-0 cursor-pointer items-center gap-1 border px-1.5 py-0.5 text-[9px] font-extrabold tracking-wide whitespace-nowrap transition sm:px-2 sm:text-[10px] lg:px-2.5 lg:text-[11px] ${
+                className={`hud-chamfer-sm flex shrink-0 cursor-pointer items-center gap-1 border px-2.5 py-0.5 text-[10px] font-extrabold tracking-wide whitespace-nowrap transition sm:px-3 sm:text-[11px] ${
                   tab === 'MANUAL'
                     ? activeTabClass
-                    : 'border-slate-600/60 bg-slate-900/60 text-slate-300 hover:text-white'
+                    : 'border-transparent bg-transparent text-slate-300 hover:text-white'
                 }`}
               >
                 {!isPrimaryCyan && (
@@ -139,19 +141,19 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
               <button
                 type="button"
                 onClick={() => setTab('AUTO')}
-                className={`hud-chamfer-sm flex shrink-0 cursor-pointer items-center gap-0.5 border px-1.5 py-0.5 text-[9px] font-semibold whitespace-nowrap transition sm:gap-1 sm:px-2 sm:text-[10px] lg:px-2.5 lg:text-[11px] ${
+                className={`hud-chamfer-sm flex shrink-0 cursor-pointer items-center gap-1 border px-2.5 py-0.5 text-[10px] font-semibold whitespace-nowrap transition sm:px-3 sm:text-[11px] ${
                   tab === 'AUTO'
                     ? activeTabClass
-                    : 'border-slate-600/60 bg-slate-900/60 text-slate-300 hover:text-white'
+                    : 'border-transparent bg-transparent text-slate-300 hover:text-white'
                 }`}
               >
-                <Settings className="h-2.5 w-2.5 shrink-0 text-slate-300 lg:h-3 lg:w-3" />
+                <Settings className="h-2.5 w-2.5 shrink-0 text-slate-300 sm:h-3 sm:w-3" />
                 <span>Auto</span>
               </button>
             </div>
 
             {/* Mobile-only compact auto-cashout pill (stays clear of chamfer border) */}
-            <div className="flex shrink-0 items-center gap-0.5 pr-0.5 text-[9px] sm:text-[10px] lg:hidden">
+            <div className="flex shrink-0 items-center justify-self-end gap-0.5 pr-0.5 text-[9px] sm:text-[10px] lg:hidden">
               {autoBet && (
                 <span className="inline-flex items-center rounded-full border border-sky-400/40 bg-sky-500/15 px-1 py-0.5 font-semibold text-sky-300">
                   <RefreshCw className="h-2.5 w-2.5" />
@@ -166,17 +168,17 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
             </div>
           </div>
 
-          {/* Control Body: Stake Controls (left) + Illuminated Trigger Button (right, padded neatly under notch) */}
-          <div className="grid grid-cols-1 gap-1.5 lg:grid-cols-12 lg:gap-2">
-            <div className="flex flex-col gap-1 lg:col-span-6">
+          {/* Control Body: Stake Stepper + 2x2 Chips (left) + Illuminated Trigger Button (right) */}
+          <div className="grid grid-cols-12 items-stretch gap-2">
+            <div className="col-span-6 flex flex-col justify-between gap-1.5">
               {/* Digital Stepper Display */}
-              <div className="hud-chamfer-sm flex items-center justify-between border border-slate-500/45 bg-[#060e1d]/80 px-1.5 py-0.5 shadow-[inset_0_2px_6px_rgba(0,0,0,0.75)] lg:py-1">
+              <div className="hud-chamfer-sm flex items-center justify-between border border-slate-500/45 bg-[#060e1d]/80 px-1.5 py-1 shadow-[inset_0_2px_6px_rgba(0,0,0,0.75)]">
                 <button
                   type="button"
                   onClick={() => adjustStake(stake - 10)}
                   disabled={locked}
                   aria-label="Decrease stake"
-                  className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-slate-200 transition hover:bg-slate-800/80 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-600/50 bg-slate-900/70 text-slate-200 transition hover:border-slate-400 hover:bg-slate-800/80 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Minus className="h-3.5 w-3.5" />
                 </button>
@@ -192,7 +194,7 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
                     const val = parseFloat(e.target.value);
                     if (!Number.isNaN(val)) adjustStake(val);
                   }}
-                  className="font-mono-num w-14 min-w-0 bg-transparent text-center text-sm font-extrabold text-white outline-none disabled:opacity-60 lg:w-16"
+                  className="font-mono-num min-w-0 flex-1 bg-transparent text-center text-sm font-extrabold text-white outline-none disabled:opacity-60 sm:text-base"
                 />
 
                 <button
@@ -200,14 +202,14 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
                   onClick={() => adjustStake(stake + 10)}
                   disabled={locked}
                   aria-label="Increase stake"
-                  className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded text-slate-200 transition hover:bg-slate-800/80 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full border border-slate-600/50 bg-slate-900/70 text-slate-200 transition hover:border-slate-400 hover:bg-slate-800/80 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Plus className="h-3.5 w-3.5" />
                 </button>
               </div>
 
-              {/* Quick Stake Preset Chips */}
-              <div className="grid grid-cols-4 gap-1">
+              {/* Quick Stake Preset Chips (2x2 Grid) */}
+              <div className="grid grid-cols-2 gap-1">
                 {PRESET_STAKES.map((amt) => {
                   const isSelected = stake === amt;
                   return (
@@ -216,7 +218,7 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
                       type="button"
                       disabled={locked}
                       onClick={() => adjustStake(amt)}
-                      className={`font-mono-num cursor-pointer rounded-md border py-0.5 text-[8.5px] font-bold tracking-tighter transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:text-[9.5px] lg:text-[10px] ${
+                      className={`font-mono-num cursor-pointer rounded-md border py-1 text-[10px] font-bold tracking-tight transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 sm:text-[11px] ${
                         isSelected
                           ? selectedChipClass
                           : 'border-slate-600/55 bg-slate-900/65 text-slate-200 hover:border-slate-400 hover:text-white'
@@ -228,42 +230,22 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
                   );
                 })}
               </div>
-
-              {/* 1/2 | 2X Modifiers (Desktop) */}
-              <div className="hidden grid-cols-2 gap-1 lg:grid">
-                <button
-                  type="button"
-                  disabled={locked}
-                  onClick={() => adjustStake(stake / 2)}
-                  className="cursor-pointer rounded-md border border-slate-600/55 bg-slate-900/65 py-0.5 text-[10px] font-bold text-slate-200 transition hover:border-slate-400 hover:text-white active:scale-95 disabled:opacity-40"
-                >
-                  1/2
-                </button>
-                <button
-                  type="button"
-                  disabled={locked}
-                  onClick={() => adjustStake(Math.min(balance || 10000, stake * 2))}
-                  className="cursor-pointer rounded-md border border-slate-600/55 bg-slate-900/65 py-0.5 text-[10px] font-bold text-slate-200 transition hover:border-slate-400 hover:text-white active:scale-95 disabled:opacity-40"
-                >
-                  2X
-                </button>
-              </div>
             </div>
 
             {/* Chamfered Glowing Jet Action Trigger */}
-            <div className="flex flex-col justify-stretch lg:col-span-6 lg:pt-1">
+            <div className="col-span-6 flex flex-col justify-stretch lg:pt-1">
               {isActiveInFlight ? (
                 <button
                   type="button"
                   disabled={busy}
                   onClick={onCashout}
-                  className="hud-chamfer-sm animate-cashout-glow flex h-full min-h-[54px] cursor-pointer flex-col items-center justify-center border border-emerald-200/85 bg-gradient-to-b from-emerald-300 via-emerald-500 to-emerald-700 px-2 py-1.5 text-slate-950 ring-1 ring-inset ring-white/45 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70 lg:min-h-[78px] lg:px-3"
+                  className="hud-chamfer-sm animate-cashout-glow flex h-full min-h-[82px] cursor-pointer flex-col items-center justify-center border border-emerald-200/85 bg-gradient-to-b from-emerald-300 via-emerald-500 to-emerald-700 px-2 py-2 text-slate-950 ring-1 ring-inset ring-white/45 transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70 lg:px-3"
                 >
                   <SolidJetIcon className="mb-0.5 h-4 w-4 text-slate-950 lg:h-5 lg:w-5" />
-                  <span className="text-[10px] font-black uppercase leading-none tracking-wider lg:text-[11px]">
+                  <span className="text-[11px] font-black uppercase leading-none tracking-wider lg:text-xs">
                     Cash Out
                   </span>
-                  <span className="font-mono-num mt-0.5 text-sm font-black leading-none lg:text-lg">
+                  <span className="font-mono-num mt-1 text-base font-black leading-none lg:text-lg">
                     {sym}
                     {livePayout}
                   </span>
@@ -273,12 +255,12 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={onCancelBet}
-                  className="hud-chamfer-sm flex h-full min-h-[54px] cursor-pointer flex-col items-center justify-center border border-rose-300/70 bg-gradient-to-b from-rose-500 via-rose-600 to-rose-800 px-2 py-1.5 text-white ring-1 ring-inset ring-white/30 shadow-[0_0_18px_rgba(244,63,94,0.45)] transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70 lg:min-h-[78px] lg:px-3"
+                  className="hud-chamfer-sm flex h-full min-h-[82px] cursor-pointer flex-col items-center justify-center border border-rose-300/70 bg-gradient-to-b from-rose-500 via-rose-600 to-rose-800 px-2 py-2 text-white ring-1 ring-inset ring-white/30 shadow-[0_0_18px_rgba(244,63,94,0.45)] transition hover:brightness-110 active:scale-[0.98] disabled:opacity-70 lg:px-3"
                 >
-                  <span className="text-xs font-black uppercase leading-none tracking-widest lg:text-sm">
+                  <span className="text-sm font-black uppercase leading-none tracking-widest">
                     Cancel
                   </span>
-                  <span className="font-mono-num mt-1 text-[10px] font-semibold leading-none text-rose-100 lg:text-[11px]">
+                  <span className="font-mono-num mt-1 text-[11px] font-semibold leading-none text-rose-100">
                     {isQueued
                       ? `Queued ${sym}${queuedBet?.amount.toFixed(0)}`
                       : `${sym}${activeBet?.amount.toFixed(2)}`}
@@ -289,10 +271,10 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
                   type="button"
                   disabled={busy || stake < 1 || (isLoggedIn && stake > balance)}
                   onClick={onPlaceBet}
-                  className={`hud-chamfer-sm flex h-full min-h-[54px] cursor-pointer flex-col items-center justify-center border bg-gradient-to-b px-2 py-1.5 text-white transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 lg:min-h-[78px] lg:px-3 ${readyTriggerClass}`}
+                  className={`hud-chamfer-sm flex h-full min-h-[82px] cursor-pointer flex-col items-center justify-center border bg-gradient-to-b px-2 py-2 text-white transition hover:brightness-110 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-45 lg:px-3 ${readyTriggerClass}`}
                 >
                   <SolidJetIcon className="mb-1 h-4 w-4 text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.45)] lg:h-5 lg:w-5" />
-                  <span className="text-xs font-black uppercase leading-none tracking-widest drop-shadow-sm lg:text-sm">
+                  <span className="text-sm font-black uppercase leading-none tracking-widest drop-shadow-sm">
                     Bet
                   </span>
                   <span className="font-mono-num mt-1 text-sm font-black leading-none drop-shadow-sm lg:text-base">
@@ -306,13 +288,13 @@ export const BetControlPanel: React.FC<BetControlPanelProps> = ({
 
           {/* Auto Settings Drawer */}
           {tab === 'AUTO' && (
-            <div className="mt-1.5 flex flex-col gap-1.5 rounded-lg border border-sky-400/25 bg-[#060f1e]/90 px-2 py-1.5 text-[10px] lg:mt-2 lg:flex-row lg:flex-wrap lg:items-center lg:justify-between lg:gap-2 lg:px-2.5 lg:text-xs">
+            <div className="mt-1.5 flex flex-row flex-wrap items-center justify-between gap-2 rounded-lg border border-sky-400/25 bg-[#060f1e]/90 px-2 py-1.5 text-[10px] lg:mt-2 lg:px-2.5 lg:text-xs">
               <button
                 type="button"
                 role="switch"
                 aria-checked={autoBet}
                 onClick={() => onAutoBetChange(!autoBet)}
-                className="flex w-full cursor-pointer items-center justify-between gap-2 lg:w-auto"
+                className="flex cursor-pointer items-center justify-between gap-2"
               >
                 <span className="font-semibold text-slate-200">Auto Bet</span>
                 <span

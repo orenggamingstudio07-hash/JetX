@@ -950,7 +950,7 @@ export function App() {
               currency={activeCurrency}
             />
 
-            <div className="grid shrink-0 grid-cols-2 items-start gap-1.5 sm:gap-2 lg:flex lg:flex-col lg:items-stretch lg:gap-2">
+            <div className="grid shrink-0 grid-cols-1 items-stretch gap-2 lg:flex lg:flex-col lg:items-stretch lg:gap-2">
               <BetControlPanel
                 slot={0}
                 phase={phase}
