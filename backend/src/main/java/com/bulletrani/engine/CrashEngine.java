@@ -252,7 +252,7 @@ public class CrashEngine {
         if (paused) return;
         long elapsed = System.currentTimeMillis() - roundStartTime;
         double elapsedSec = elapsed / 1000.0;
-        double calculated = 1.00 + (Math.exp(0.065 * elapsedSec) - 1) + (0.015 * elapsedSec * elapsedSec);
+        double calculated = Math.exp(0.06 * elapsedSec);
         currentMultiplier = DataStore.round2(calculated);
         Double target = getCrashTarget();
         if (target != null && currentMultiplier >= target) {
