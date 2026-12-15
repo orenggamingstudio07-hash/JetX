@@ -905,7 +905,7 @@ export function App() {
                     <div className="flex shrink-0 items-center gap-1 text-slate-200">
                       <Clock className="h-3.5 w-3.5 text-cyan-300 sm:h-4 sm:w-4" />
                       <span className="font-mono-num text-xs font-black text-white sm:text-base">
-                        {(countdownMs / 1000).toFixed(1)}s
+                        {Math.max(0, Math.ceil(countdownMs / 1000))}s
                       </span>
                     </div>
                   </div>
